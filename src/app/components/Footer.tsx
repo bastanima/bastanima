@@ -1,85 +1,93 @@
-import { motion } from 'motion/react';
+"use client";
+
+import { motion } from "motion/react";
+import { Mail, Linkedin, Github, Globe } from "lucide-react";
+
+const socialLinks = [
+  { icon: <Mail className="w-5 h-5" />, label: "Email", href: "mailto:contact@nivnet.ir" },
+  { icon: <Globe className="w-5 h-5" />, label: "Website", href: "https://nivnet.ir" },
+  { icon: <Linkedin className="w-5 h-5" />, label: "LinkedIn", href: "https://www.linkedin.com/in/nimabastani" },
+  { icon: <Github className="w-5 h-5" />, label: "GitHub", href: "https://github.com/niiima" },
+];
 
 export function Footer() {
-  const currentYear = new Date().getFullYear();
-
   return (
-    <footer className="relative py-20 px-8 bg-gradient-to-t from-[#0f1419] to-[#0a0a0f]">
-      <div className="max-w-6xl mx-auto">
-        {/* Top section */}
-        <motion.div 
-          className="text-center mb-12"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-        >
-          <h2 
-            className="text-[clamp(2rem,5vw,3.5rem)] text-[#f5f5f0] mb-4"
-            style={{ 
-              fontFamily: "'Cormorant Garamond', serif",
-              fontWeight: 300,
-              letterSpacing: '0.02em'
-            }}
-          >
-            Let's Build Something Remarkable
-          </h2>
-          <p 
-            className="text-[1.1rem] text-[#a0a0a8] max-w-2xl mx-auto mb-8"
-            style={{ fontFamily: "'Inter', sans-serif" }}
-          >
-            Available for technical leadership, architecture consulting, and full-stack development
-          </p>
+    <footer className="relative py-20 px-6 overflow-hidden border-t border-white/5">
+      {/* Background gradient */}
+      <div className="absolute inset-0 bg-gradient-to-t from-[#12121a] to-transparent opacity-50" />
 
-          {/* Contact button */}
-          <motion.a
-            href="mailto:contact@nivnet.ir"
-            className="inline-block px-10 py-4 rounded-full backdrop-blur-sm"
-            style={{
-              background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(6, 182, 212, 0.2))',
-              border: '1px solid rgba(16, 185, 129, 0.4)',
-              color: '#10b981',
-              fontFamily: "'Inter', sans-serif",
-              fontSize: '1.1rem',
-              fontWeight: 500
-            }}
-            whileHover={{ 
-              scale: 1.05,
-              boxShadow: '0 0 40px rgba(16, 185, 129, 0.3)'
-            }}
-            whileTap={{ scale: 0.95 }}
+      <div className="max-w-6xl mx-auto relative z-10">
+        <div className="flex flex-col items-center gap-12">
+          {/* Name */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="text-center"
           >
-            Get In Touch
-          </motion.a>
-        </motion.div>
+            <h2
+              className="text-6xl mb-4 tracking-tight"
+              style={{
+                fontFamily: "'Playfair Display', serif",
+                fontWeight: 800,
+                background: "linear-gradient(135deg, #4fd1c5, #34d399)",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+                backgroundClip: "text",
+              }}
+            >
+              Nima Bastani
+            </h2>
+            <p
+              className="text-lg text-[#9ca3af]"
+              style={{
+                fontFamily: "'Inter', sans-serif",
+                fontWeight: 300,
+              }}
+            >
+              Senior Software Engineer & Full-Stack Cloud Architect
+            </p>
+          </motion.div>
 
-        {/* Divider */}
-        <motion.div 
-          className="h-px w-full mb-8"
-          style={{
-            background: 'linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.3), transparent)'
-          }}
-          initial={{ scaleX: 0 }}
-          whileInView={{ scaleX: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1.2 }}
-        />
-
-        {/* Bottom section */}
-        <motion.div 
-          className="flex flex-col md:flex-row justify-between items-center gap-6"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-        >
-          <div 
-            className="text-[0.95rem] text-[#808088]"
-            style={{ fontFamily: "'Inter', sans-serif" }}
+          {/* Social links */}
+          <motion.div
+            className="flex flex-wrap justify-center gap-4"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ delay: 0.3, duration: 0.8 }}
+            viewport={{ once: true }}
           >
-            © {currentYear} Nima Bastani. Crafted with precision.
-          </div>
+            {socialLinks.map((link, i) => (
+              <motion.a
+                key={i}
+                href={link.href}
+                initial={{ scale: 0 }}
+                whileInView={{ scale: 1 }}
+                transition={{ delay: 0.4 + i * 0.1, duration: 0.4 }}
+                viewport={{ once: true }}
+                whileHover={{
+                  scale: 1.1,
+                  y: -5,
+                }}
+                className="p-4 rounded-xl bg-card/50 backdrop-blur-sm border border-white/10 hover:border-primary/30 transition-colors"
+                aria-label={link.label}
+              >
+                <div className="text-[#9ca3af] hover:text-primary transition-colors">
+                  {link.icon}
+                </div>
+              </motion.a>
+            ))}
+          </motion.div>
 
+          {/* Divider */}
+          <motion.div
+            className="w-full max-w-xs h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent"
+            initial={{ scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            transition={{ delay: 0.6, duration: 0.8 }}
+            viewport={{ once: true }}
+          />
           <div className="flex gap-6">
             <motion.a
               href="https://nivnet.ir"
@@ -100,27 +108,57 @@ export function Footer() {
               Email
             </motion.a>
           </div>
-        </motion.div>
-
-        {/* Decorative elements */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-64 h-64 pointer-events-none">
+          {/* Copyright */}
           <motion.div
-            className="w-full h-full rounded-full"
-            style={{
-              background: 'radial-gradient(circle, rgba(16, 185, 129, 0.05), transparent 70%)',
-            }}
-            animate={{
-              scale: [1, 1.2, 1],
-              opacity: [0.3, 0.5, 0.3]
-            }}
-            transition={{
-              duration: 4,
-              repeat: Infinity,
-              ease: 'easeInOut'
-            }}
-          />
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ delay: 0.8, duration: 0.8 }}
+            viewport={{ once: true }}
+            className="text-center"
+          >
+            <p
+              className="text-sm text-[#6b7280]"
+              style={{
+                fontFamily: "'JetBrains Mono', monospace",
+              }}
+            >
+              © 2025 Crafted with precision and purpose.
+            </p>
+            <p
+              className="text-xs text-[#4b5563] mt-2"
+              style={{
+                fontFamily: "'JetBrains Mono', monospace",
+              }}
+            >
+              25+ years of evolution • From procedural to cloud-native
+            </p>
+          </motion.div>
         </div>
       </div>
+
+      {/* Decorative gradient orbs */}
+      <motion.div
+        className="absolute bottom-0 left-1/4 w-96 h-96 rounded-full blur-3xl opacity-10 pointer-events-none"
+        style={{
+          background: "radial-gradient(circle, #4fd1c5, transparent 70%)",
+        }}
+        animate={{
+          scale: [1, 1.2, 1],
+          x: [0, 50, 0],
+        }}
+        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.div
+        className="absolute bottom-0 right-1/4 w-96 h-96 rounded-full blur-3xl opacity-10 pointer-events-none"
+        style={{
+          background: "radial-gradient(circle, #34d399, transparent 70%)",
+        }}
+        animate={{
+          scale: [1, 1.2, 1],
+          x: [0, -50, 0],
+        }}
+        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+      />
     </footer>
   );
 }

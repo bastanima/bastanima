@@ -2,7 +2,7 @@ import { HeroSection } from "./components/hero-section";
 import { EvolutionTimeline } from "./components/evolution-timeline";
 import { TechStack } from "./components/tech-stack";
 import { ExperienceSection } from "./components/experience-section";
-import { Footer } from "./components/footer";
+import { Footer } from "./components/Footer";
 import { CursorGlow } from "./components/cursor-glow";
 import { ScrollNav } from "./components/scroll-nav";
 import { PageLoader } from "./components/page-loader";
@@ -12,14 +12,14 @@ export default function App() {
     <>
       {/* Page loader */}
       <PageLoader />
-      
+
       <div className="min-h-screen bg-[#0a0a0f] text-foreground overflow-x-hidden">
         {/* Cursor glow effect */}
         <CursorGlow />
-        
+
         {/* Scroll to top navigation */}
         <ScrollNav />
-        
+
         {/* Background texture overlay */}
         <div
           className="fixed inset-0 opacity-[0.02] pointer-events-none z-0"
