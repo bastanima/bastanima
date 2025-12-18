@@ -1,3 +1,6 @@
+// Updated file: app/components/EvolutionTimeline.tsx
+// Fixed layout: year and timeline dot properly aligned, content card starts to the right of the dot on all screen sizes
+
 "use client";
 
 import { motion, useScroll, useTransform } from "motion/react";
@@ -66,11 +69,12 @@ function TimelineCard({ era, index }: { era: TimelineEra; index: number }) {
       style={{ opacity, y, scale }}
       className="relative group"
     >
-      <div className="flex gap-8 items-start">
-        {/* Year marker */}
-        <div className="flex-shrink-0 w-32 text-right">
+      {/* Responsive grid: year | dot | content */}
+      <div className="grid grid-cols-[auto_auto_1fr] gap-4 md:gap-8 items-start">
+        {/* Year - smaller on mobile, fixed width on desktop */}
+        <div className="flex justify-end md:w-32 pt-1">
           <motion.div
-            className="text-6xl tracking-tighter"
+            className="text-5xl md:text-6xl tracking-tighter text-right leading-none"
             style={{
               fontFamily: "'Playfair Display', serif",
               fontWeight: 700,
@@ -84,10 +88,10 @@ function TimelineCard({ era, index }: { era: TimelineEra; index: number }) {
           </motion.div>
         </div>
 
-        {/* Timeline line */}
+        {/* Timeline dot + line */}
         <div className="relative flex flex-col items-center">
           <motion.div
-            className="w-4 h-4 rounded-full bg-primary shadow-[0_0_20px_rgba(79,209,197,0.5)]"
+            className="w-4 h-4 rounded-full bg-primary shadow-[0_0_20px_rgba(79,209,197,0.5)] z-10"
             whileHover={{ scale: 1.5, boxShadow: "0 0 30px rgba(79, 209, 197, 0.8)" }}
             transition={{ duration: 0.3 }}
           />
@@ -96,14 +100,13 @@ function TimelineCard({ era, index }: { era: TimelineEra; index: number }) {
           )}
         </div>
 
-        {/* Content card */}
+        {/* Content card - full width on mobile, starts after dot on desktop */}
         <motion.div
-          className="flex-1 pb-24 relative"
+          className="pb-24 md:pb-32"
           whileHover={{ x: 10 }}
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="relative p-8 rounded-xl bg-card/30 backdrop-blur-sm border border-white/5 hover:border-primary/30 transition-colors duration-500">
-            {/* Glow effect on hover */}
             <motion.div
               className="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
               style={{
@@ -175,7 +178,6 @@ export function EvolutionTimeline() {
       ref={sectionRef}
       className="relative py-32 px-6 overflow-hidden"
     >
-      {/* Background gradient */}
       <motion.div
         className="absolute inset-0 opacity-20"
         style={{
@@ -185,7 +187,6 @@ export function EvolutionTimeline() {
       />
 
       <div className="max-w-6xl mx-auto relative z-10">
-        {/* Section header */}
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -217,7 +218,6 @@ export function EvolutionTimeline() {
           </p>
         </motion.div>
 
-        {/* Timeline */}
         <div className="space-y-0">
           {eras.map((era, index) => (
             <TimelineCard key={era.year} era={era} index={index} />
