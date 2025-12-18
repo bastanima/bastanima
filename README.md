@@ -1,11 +1,12 @@
+### Hi there 👋
 
-  # Personal Portfolio Website Design
+<!--
+**bastanima/bastanima** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.-->
 
-  This is a code bundle for Personal Portfolio Website Design. The original project is available at https://www.figma.com/design/GiQPoGcSwo8uDhXRAqbGax/Personal-Portfolio-Website-Design.
-
-  ## Running the code
-
-  Run `npm i` to install the dependencies.
-
-  Run `npm run dev` to start the development server.
-  
+- 👨‍💻 Welcome to my personal Git account repository.
+- 🔭 I’m currently working on Next.js appDirectory.
+- 💻 I’m Developing a Full-Stack E-Commerce solution using Next.js React MongoDB and GraphQL.
+- 💬 Ask me about JavaScript, React and Next.
+- 📫 You can reach me trought: https://www.linkedin.com/in/nimabastani
+- 👨‍💼 If you're interested in my work, feel free to browse through my repository and connect with me for any inquiries.
+- 👋 Thank you for stopping by!. 
